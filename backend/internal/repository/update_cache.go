@@ -8,7 +8,8 @@ import (
 	"github.com/redis/go-redis/v9"
 )
 
-const updateCacheKey = "update:latest"
+// Isolate release metadata and download URLs, including the fallback on API errors.
+const updateCacheKey = "update:latest:" + service.UpdateGitHubRepo
 
 type updateCache struct {
 	rdb *redis.Client

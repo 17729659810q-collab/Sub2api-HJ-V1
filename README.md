@@ -251,7 +251,7 @@ One-click installation script that downloads pre-built binaries from GitHub Rele
 #### Installation Steps
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/17729659810q-collab/Sub2api-HJ-V1/main/deploy/install.sh | sudo bash
 ```
 
 The script will:
@@ -301,7 +301,7 @@ sudo journalctl -u sub2api -f
 sudo systemctl restart sub2api
 
 # Uninstall
-curl -sSL https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh | sudo bash -s -- uninstall -y
+curl -sSL https://raw.githubusercontent.com/17729659810q-collab/Sub2api-HJ-V1/main/deploy/install.sh | sudo bash -s -- uninstall -y
 ```
 
 ---

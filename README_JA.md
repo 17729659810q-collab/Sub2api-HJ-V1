@@ -247,7 +247,7 @@ GitHub Releases からビルド済みバイナリをダウンロードするワ�
 #### インストール手順
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/17729659810q-collab/Sub2api-HJ-V1/main/deploy/install.sh | sudo bash
 ```
 
 スクリプトは以下を実行します:
@@ -297,7 +297,7 @@ sudo journalctl -u sub2api -f
 sudo systemctl restart sub2api
 
 # アンインストール
-curl -sSL https://raw.githubusercontent.com/Wei-Shaw/sub2api/main/deploy/install.sh | sudo bash -s -- uninstall -y
+curl -sSL https://raw.githubusercontent.com/17729659810q-collab/Sub2api-HJ-V1/main/deploy/install.sh | sudo bash -s -- uninstall -y
 ```
 
 ---

@@ -652,9 +652,9 @@ import {
 import { useClipboard } from '@/composables/useClipboard'
 import Icon from '@/components/icons/Icon.vue'
 
-const GITHUB_REPO = 'Wei-Shaw/sub2api'
-// Docker Hub image published by CI (tags carry no "v" prefix, e.g. weishaw/sub2api:0.1.146)
-const DOCKER_IMAGE = 'weishaw/sub2api'
+const GITHUB_REPO = '17729659810q-collab/Sub2api-HJ-V1'
+// The release workflow publishes GHCR images under the repository owner's namespace.
+const DOCKER_IMAGE = 'ghcr.io/17729659810q-collab/sub2api'
 
 const { t } = useI18n()
 
