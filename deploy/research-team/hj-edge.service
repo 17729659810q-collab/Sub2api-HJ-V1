@@ -1,0 +1,28 @@
+[Unit]
+Description=Sub2API HJ member HTTPS on 8443
+After=network-online.target hj-app.service sub2link-ip.service
+Wants=network-online.target hj-app.service
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=hj-edge
+StateDirectoryMode=0700
+WorkingDirectory=/opt/sub2api-hj
+Environment=HOME=/var/lib/hj-edge
+LoadCredential=cert.pem:/var/lib/sub2link-ip/data/caddy/certificates/acme-v02.api.letsencrypt.org-directory/__HJ_IPV4__/__HJ_IPV4__.crt
+LoadCredential=key.pem:/var/lib/sub2link-ip/data/caddy/certificates/acme-v02.api.letsencrypt.org-directory/__HJ_IPV4__/__HJ_IPV4__.key
+ExecStart=/opt/sub2api-hj/caddy run --config /opt/sub2api-hj/Caddyfile --adapter caddyfile
+Restart=always
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

@@ -263,6 +263,8 @@ fast_mode = true
 
 ## 部署方式
 
+使用 HJ 托管版的团队可参阅 [Windows 管理与 Debian 双站部署](deploy/research-team/README.md)。此方案复用现有站点的 IP 证书，通过 8443 提供成员服务。
+
 ### 方式一：脚本安装（推荐）
 
 一键安装脚本，自动从 GitHub Releases 下载预编译的二进制文件。

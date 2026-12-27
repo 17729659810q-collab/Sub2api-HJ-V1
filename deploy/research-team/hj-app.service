@@ -1,0 +1,45 @@
+[Unit]
+Description=Sub2API HJ V1
+After=network-online.target postgresql@15-main.service redis-server.service
+Wants=network-online.target postgresql@15-main.service redis-server.service
+
+[Service]
+Type=simple
+User=hjapp
+Group=hjapp
+WorkingDirectory=/opt/sub2api-hj
+EnvironmentFile=/etc/sub2api-hj/app.env
+EnvironmentFile=-/etc/sub2api-hj/first.env
+Environment=DATA_DIR=/opt/sub2api-hj/data
+Environment=HOME=/opt/sub2api-hj/data
+Environment=TZ=Asia/Shanghai
+Environment=GIN_MODE=release
+Environment=SERVER_HOST=127.0.0.1
+Environment=SERVER_PORT=18082
+Environment=SERVER_MODE=release
+Environment=SERVER_TRUSTED_PROXIES=127.0.0.1/32
+Environment=RUN_MODE=standard
+Environment=SECURITY_URL_ALLOWLIST_ENABLED=true
+Environment=SECURITY_URL_ALLOWLIST_ALLOW_PRIVATE_HOSTS=false
+Environment=SECURITY_URL_ALLOWLIST_ALLOW_INSECURE_HTTP=false
+Environment=HJ_ALIPAY_ENABLED=false
+Environment=HJ_WECHAT_ENABLED=false
+Environment=LOG_OUTPUT_TO_FILE=false
+Environment=GOMEMLIMIT=1200MiB
+Environment=GOMAXPROCS=2
+ExecStart=/opt/sub2api-hj/sub2api
+Restart=always
+RestartSec=6
+LimitNOFILE=100000
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ReadWritePaths=/opt/sub2api-hj/data
+
+[Install]
+WantedBy=multi-user.target

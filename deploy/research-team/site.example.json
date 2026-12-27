@@ -1,0 +1,6 @@
+{
+  "Server": "192.0.2.10",
+  "SshPort": 22,
+  "HostKey": "",
+  "OpenAIGroupId": 0
+}

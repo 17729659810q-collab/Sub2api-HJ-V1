@@ -1,0 +1,39 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+	default_sni __HJ_IPV4__
+	servers {
+		protocols h1 h2
+		max_header_size 64KB
+		timeouts {
+			read_header 10s
+			idle 2m
+		}
+	}
+}
+
+https://__HJ_IPV4__:8443 {
+	tls {$CREDENTIALS_DIRECTORY}/cert.pem {$CREDENTIALS_DIRECTORY}/key.pem
+	header {
+		-Server
+		Referrer-Policy no-referrer
+		X-Content-Type-Options nosniff
+	}
+	request_body {
+		max_size 32MB
+	}
+	@private path /admin /admin/* /api/v1/admin /api/v1/admin/* /setup /setup/* /api/v1/setup /api/v1/setup/* /debug /debug/* /metrics
+	@malformed path_regexp malformed (?i)(//|\\|%2f|%5c|(^|/)[.]{1,2}(/|$))
+	route {
+		respond @private 404
+		respond @malformed 400
+		reverse_proxy 127.0.0.1:18082 {
+			flush_interval -1
+			header_up -Forwarded
+			header_up -CF-Connecting-IP
+			header_up -True-Client-IP
+			header_up X-Real-IP {remote_host}
+		}
+	}
+}

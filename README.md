@@ -237,6 +237,8 @@ Nginx drops headers containing underscores by default (e.g. `session_id`), which
 
 ## Deployment
 
+For the HJ supplier edition, see [Windows administration and side-by-side Debian deployment (Chinese)](deploy/research-team/README.md). This setup reuses an existing site's IP certificate and serves members on port 8443.
+
 ### Method 1: Script Installation (Recommended)
 
 One-click installation script that downloads pre-built binaries from GitHub Releases.

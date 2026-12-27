@@ -1,0 +1,25 @@
+# Local settings, access material and generated bundles
+site.local*.json
+*.local.*
+*.dpapi
+*.key
+*.pem
+*.crt
+*.pub
+hj_tunnel*
+known_hosts*
+*.env
+.env*
+*.log
+*.tar.gz
+*.zip
+*.ready
+install.sh
+resume.sh
+sub2api
+build/
+session/
+TeamKeys/
+gemini-group-check.*
+/下游用户接入/*
+!/下游用户接入/接入说明.txt
