@@ -38,17 +38,40 @@ func (s *updateServiceCacheStub) SetUpdateInfo(_ context.Context, data string, _
 }
 
 type updateServiceGitHubClientStub struct {
+	latestRepo     string
+	recentRepo     string
 	release        *GitHubRelease
 	recentReleases []*GitHubRelease
 	recentErr      error
 }
 
-func (s *updateServiceGitHubClientStub) FetchLatestRelease(context.Context, string) (*GitHubRelease, error) {
+func (s *updateServiceGitHubClientStub) FetchLatestRelease(_ context.Context, repo string) (*GitHubRelease, error) {
+	s.latestRepo = repo
 	return s.release, nil
 }
 
-func (s *updateServiceGitHubClientStub) FetchRecentReleases(context.Context, string, int) ([]*GitHubRelease, error) {
+func (s *updateServiceGitHubClientStub) FetchRecentReleases(_ context.Context, repo string, _ int) ([]*GitHubRelease, error) {
+	s.recentRepo = repo
 	return s.recentReleases, s.recentErr
+}
+
+func TestUpdateServiceUsesTeamReleases(t *testing.T) {
+	const repo = "17729659810q-collab/Sub2api-HJ-V1"
+	client := &updateServiceGitHubClientStub{release: &GitHubRelease{TagName: "v0.2.1"}}
+	svc := NewUpdateService(&updateServiceCacheStub{}, client, "0.2.0", "release")
+	info, err := svc.CheckUpdate(context.Background(), false)
+	require.NoError(t, err)
+	require.True(t, info.HasUpdate)
+	require.Equal(t, repo, client.latestRepo)
+	_, err = svc.ListRollbackVersions(context.Background())
+	require.NoError(t, err)
+	require.Equal(t, repo, client.recentRepo)
+
+	const asset = "/releases/download/v0.2.1/checksums.txt"
+	require.NoError(t, validateDownloadURL("https://github.com/"+repo+asset))
+	require.Error(t, validateDownloadURL("https://github.com/other/repo"+asset))
+	require.Error(t, validateDownloadURL("http://github.com/"+repo+asset))
+	require.Error(t, validateDownloadURL("https://github.com/"+repo+"/releases/download/../../../other"+asset))
 }
 
 func (s *updateServiceGitHubClientStub) DownloadFile(context.Context, string, string, int64) error {
@@ -290,8 +313,8 @@ func TestUpdateServicePerformUpdateRejectsUnverifiedBinaryAndPreservesCurrent(t 
 			release: &GitHubRelease{
 				TagName: "v0.2.0",
 				Assets: []GitHubAsset{
-					{Name: archiveName, BrowserDownloadURL: "https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.0/" + archiveName},
-					{Name: "checksums.txt", BrowserDownloadURL: "https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.0/checksums.txt"},
+					{Name: archiveName, BrowserDownloadURL: "https://github.com/17729659810q-collab/Sub2api-HJ-V1/releases/download/v0.2.0/" + archiveName},
+					{Name: "checksums.txt", BrowserDownloadURL: "https://github.com/17729659810q-collab/Sub2api-HJ-V1/releases/download/v0.2.0/checksums.txt"},
 				},
 			},
 		},
@@ -331,8 +354,8 @@ func TestUpdateServicePerformUpdateAndImmediateRollbackUsesCanonicalExePath(t *t
 			release: &GitHubRelease{
 				TagName: "v0.2.0",
 				Assets: []GitHubAsset{
-					{Name: archiveName, BrowserDownloadURL: "https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.0/" + archiveName},
-					{Name: "checksums.txt", BrowserDownloadURL: "https://github.com/Wei-Shaw/sub2api/releases/download/v0.2.0/checksums.txt"},
+					{Name: archiveName, BrowserDownloadURL: "https://github.com/17729659810q-collab/Sub2api-HJ-V1/releases/download/v0.2.0/" + archiveName},
+					{Name: "checksums.txt", BrowserDownloadURL: "https://github.com/17729659810q-collab/Sub2api-HJ-V1/releases/download/v0.2.0/checksums.txt"},
 				},
 			},
 		},
